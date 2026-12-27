@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TET ऑनलाइन मॉक टेस्ट पोर्टल 2026 By PRT | प्राथमिक एवं मिडिल स्कूल</title>
+  <meta name="description" content="Computer Based Test (CBT) Mock Exam Portal for TET Primary (Class 1-5) and Middle School (Class 6-8) with Hindi & English support, Question Palette, Timer, and Detailed Result Analysis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== VIEW 1: LANDING / HOME ==================== -->
+  <div id="view-home" class="view active">
+    <header class="portal-topbar">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <div class="brand-badge">CBT</div>
+          <div>
+            <h1 class="brand-title">TET ऑनलाइन मॉक टेस्ट पोर्टल 2026 By PRT</h1>
+            <p class="brand-subtitle">Teacher Eligibility Test — Computer Based Examination Practice</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="lang-switch-pill">
+            <button type="button" class="lang-btn active" data-lang="hi">हिन्दी</button>
+            <button type="button" class="lang-btn" data-lang="en">English</button>
+          </div>
+          <button type="button" class="btn btn-logout logout-trigger hidden" id="home-logout-btn" title="लॉग आउट / नया परीक्षार्थी">
+            ⎋ लॉग आउट
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="home-container">
+      <section class="hero-card">
+        <div class="hero-text">
+          <span class="hero-pill">✅ वास्तविक CBT परीक्षा जैसा अनुभव (TCS / NTA पैटर्न)</span>
+          <h2>प्राथमिक शाला एवं मिडिल स्कूल के लिए <span class="accent">TET मॉक टेस्ट</span> दें</h2>
+          <p class="hero-desc">
+            इस पोर्टल पर आप बिना किसी लॉगिन या शुल्क के <strong>Paper-I (कक्षा 1–5)</strong> और <strong>Paper-II (कक्षा 6–8)</strong> का अभ्यास कर सकते हैं। प्रत्येक प्रश्न के 4 विकल्प, काउंटडाउन टाइमर, रंगीन प्रश्न पैलेट, और परीक्षा के बाद विस्तृत उत्तर व्याख्या (Explanation) उपलब्ध है।
+          </p>
+        </div>
+
+        <div class="candidate-setup">
+          <!-- Logged-OUT state: Login Form -->
+          <div id="login-form-box">
+            <h3 class="login-heading">🔐 परीक्षार्थी लॉग इन (Candidate Login)</h3>
+            <div class="input-group">
+              <label for="candidate-name">परीक्षार्थी का नाम (Candidate Name)</label>
+              <input type="text" id="candidate-name" placeholder="अपना नाम लिखें (जैसे: राहुल शर्मा)" maxlength="40" />
+            </div>
+            <div class="input-group">
+              <label for="candidate-roll">रोल नंबर (Roll No.)</label>
+              <input type="text" id="candidate-roll" maxlength="16" />
+            </div>
+            <p id="login-error-msg" class="login-error hidden"></p>
+            <button type="button" id="btn-login" class="btn btn-primary btn-block">
+              लॉग इन करें (Login) →
+            </button>
+          </div>
+
+          <!-- Logged-IN state: Welcome + Exam Time Selector -->
+          <div id="logged-in-box" class="hidden">
+            <div class="logged-in-badge">
+              <div class="mini-avatar" id="home-avatar">C</div>
+              <div>
+                <div class="logged-in-name" id="home-welcome-name">स्वागत है</div>
+                <div class="logged-in-roll">रोल नं.: <strong id="home-welcome-roll">TET2026</strong></div>
+              </div>
+              <span class="active-dot">● लॉग इन</span>
+            </div>
+            <div class="input-group">
+              <label for="exam-mode">समय एवं प्रश्न संख्या (1 मिनट / प्रश्न)</label>
+              <select id="exam-mode">
+                <option value="10">10 मिनट — 10 रैंडम प्रश्न</option>
+                <option value="20">20 मिनट — 20 रैंडम प्रश्न</option>
+                <option value="30" selected>30 मिनट — 30 रैंडम प्रश्न</option>
+                <option value="60">60 मिनट — 60 रैंडम प्रश्न</option>
+                <option value="90">90 मिनट — 90 रैंडम प्रश्न</option>
+                <option value="120">120 मिनट — 120 रैंडम प्रश्न</option>
+                <option value="150">150 मिनट — 150 रैंडम प्रश्न</option>
+              </select>
+            </div>
+            <p class="login-hint">नीचे से पेपर चुनकर मॉक टेस्ट शुरू करें ↓</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Paper Selection Cards -->
+      <section class="paper-grid">
+        <article class="paper-card primary-card">
+          <div class="paper-tag">पेपर – I | Primary Level</div>
+          <h3>प्राथमिक शाला (कक्षा 1 से 5)</h3>
+          <p class="paper-sub">डी.एल.एड / बी.टी.सी / प्राथमिक शिक्षक पात्रता हेतु</p>
+          <ul class="paper-subjects">
+            <li><span>बाल विकास एवं शिक्षाशास्त्र (CDP)</span><strong>40 प्रश्न बैंक</strong></li>
+            <li><span>भाषा-I: हिन्दी (Hindi)</span><strong>40 प्रश्न बैंक</strong></li>
+            <li><span>भाषा-II: English</span><strong>40 प्रश्न बैंक</strong></li>
+            <li><span>गणित (Mathematics)</span><strong>40 प्रश्न बैंक</strong></li>
+            <li><span>पर्यावरण अध्ययन (EVS)</span><strong>40 प्रश्न बैंक</strong></li>
+          </ul>
+          <div class="paper-meta">
+            <span>🎲 200 रैंडम प्रश्न बैंक</span>
+            <span>⏱ 10–150 मिनट</span>
+            <span>📝 +1 सही / 0 गलत</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-block start-paper-btn" data-paper="primary">
+            प्राथमिक शाला मॉक टेस्ट शुरू करें →
+          </button>
+        </article>
+
+        <article class="paper-card middle-card">
+          <div class="paper-tag tag-teal">पेपर – II | Middle School</div>
+          <h3>मिडिल स्कूल (कक्षा 6 से 8)</h3>
+          <p class="paper-sub">बी.एड / डी.एल.एड / उच्च प्राथमिक शिक्षक पात्रता हेतु</p>
+          <ul class="paper-subjects">
+            <li><span>बाल विकास एवं शिक्षाशास्त्र (CDP)</span><strong>40 प्रश्न बैंक</strong></li>
+            <li><span>भाषा-I: हिन्दी (Hindi)</span><strong>40 प्रश्न बैंक</strong></li>
+            <li><span>भाषा-II: English</span><strong>40 प्रश्न बैंक</strong></li>
+            <li><span>गणित एवं विज्ञान (Maths &amp; Science)</span><strong>40 प्रश्न बैंक</strong></li>
+            <li><span>सामाजिक अध्ययन (Social Studies)</span><strong>40 प्रश्न बैंक</strong></li>
+          </ul>
+          <div class="paper-meta">
+            <span>🎲 200 रैंडम प्रश्न बैंक</span>
+            <span>⏱ 10–150 मिनट</span>
+            <span>📝 +1 सही / 0 गलत</span>
+          </div>
+          <button type="button" class="btn btn-teal btn-block start-paper-btn" data-paper="middle">
+            मिडिल स्कूल मॉक टेस्ट शुरू करें →
+          </button>
+        </article>
+      </section>
+
+      <!-- Recent Attempts History -->
+      <section id="history-section" class="history-card hidden">
+        <div class="history-header">
+          <h3>📊 आपके पिछले प्रयास (Recent Attempts)</h3>
+          <button type="button" id="clear-history-btn" class="btn-link">इतिहास साफ करें</button>
+        </div>
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>दिनांक एवं समय</th>
+                <th>परीक्षार्थी</th>
+                <th>पेपर</th>
+                <th>स्कोर</th>
+                <th>सटीकता</th>
+                <th>स्थिति</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="home-footer">
+        <p>यह एक निःशुल्क अभ्यास CBT पोर्टल है। वास्तविक परीक्षा जैसा इंटरफ़ेस — कोई भी इसे मोबाइल या कंप्यूटर पर आसानी से आज़मा सकता है।</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ==================== VIEW 2: INSTRUCTIONS ==================== -->
+  <div id="view-instructions" class="view">
+    <header class="portal-topbar compact">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <div class="brand-badge">CBT</div>
+          <div>
+            <h1 class="brand-title" id="inst-exam-title">TET Mock Test</h1>
+            <p class="brand-subtitle">सामान्य निर्देश (General Instructions)</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="back-to-home-btn" class="btn btn-outline-light">← मुख्य पृष्ठ</button>
+          <button type="button" class="btn btn-logout logout-trigger">⎋ लॉग आउट</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="inst-layout">
+      <div class="inst-main">
+        <h2>कृपया निम्नलिखित निर्देशों को ध्यानपूर्वक पढ़ें:</h2>
+        <ol class="inst-list">
+          <li>परीक्षा की कुल अवधि <strong id="inst-duration">50 मिनट</strong> है और कुल <strong id="inst-total-q">50 प्रश्न</strong> हैं।</li>
+          <li>प्रत्येक सही उत्तर के लिए <strong>+1 अंक</strong> दिया जाएगा। <strong>कोई ऋणात्मक अंकन (Negative Marking) नहीं है।</strong></li>
+          <li>आप स्क्रीन के दाईं ओर स्थित <strong>प्रश्न पैलेट (Question Palette)</strong> से किसी भी प्रश्न पर सीधे जा सकते हैं।</li>
+          <li>ऊपरी बार में दिए गए भाषा विकल्प से आप कभी भी प्रश्न की भाषा <strong>हिन्दी / English</strong> में बदल सकते हैं।</li>
+          <li>समय समाप्त होने पर आपकी परीक्षा <strong>स्वतः जमा (Auto-Submit)</strong> हो जाएगी।</li>
+        </ol>
+
+        <h3>प्रश्न पैलेट के रंगों का अर्थ (Legend):</h3>
+        <div class="inst-legend-grid">
+          <div class="inst-legend-item">
+            <span class="pal-badge st-not-visited">1</span>
+            <span>आपने अभी तक इस प्रश्न को नहीं देखा है। (Not Visited)</span>
+          </div>
+          <div class="inst-legend-item">
+            <span class="pal-badge st-not-answered">2</span>
+            <span>आपने इस प्रश्न का उत्तर नहीं दिया है। (Not Answered)</span>
+          </div>
+          <div class="inst-legend-item">
+            <span class="pal-badge st-answered">3</span>
+            <span>आपने इस प्रश्न का उत्तर दे दिया है। (Answered)</span>
+          </div>
+          <div class="inst-legend-item">
+            <span class="pal-badge st-marked">4</span>
+            <span>आपने उत्तर नहीं दिया, परंतु पुनर्विचार हेतु चिह्नित किया है। (Marked for Review)</span>
+          </div>
+          <div class="inst-legend-item">
+            <span class="pal-badge st-answered-marked">5</span>
+            <span>उत्तर दिया है एवं पुनर्विचार हेतु चिह्नित किया है (मूल्यांकन में शामिल होगा)।</span>
+          </div>
+        </div>
+
+        <div class="declaration-box">
+          <label class="checkbox-label">
+            <input type="checkbox" id="agree-checkbox" />
+            <span>मैंने सभी निर्देश पढ़ और समझ लिए हैं। मैं यह मॉक टेस्ट शुरू करने के लिए तैयार हूँ। (I have read and understood the instructions.)</span>
+          </label>
+        </div>
+
+        <div class="inst-actions">
+          <button type="button" id="cancel-inst-btn" class="btn btn-secondary">रद्द करें</button>
+          <button type="button" id="begin-exam-btn" class="btn btn-primary btn-lg" disabled>
+            मैं परीक्षा शुरू करने के लिए तैयार हूँ (I am ready to begin) →
+          </button>
+        </div>
+      </div>
+
+      <aside class="inst-sidebar">
+        <div class="candidate-profile-box">
+          <div class="avatar-circle" id="inst-avatar">C</div>
+          <h4 id="inst-candidate-name">परीक्षार्थी</h4>
+          <p>रोल नं.: <strong id="inst-candidate-roll">TET202601</strong></p>
+          <span class="paper-pill" id="inst-paper-pill">Paper I</span>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ==================== VIEW 3: CBT EXAM SCREEN ==================== -->
+  <div id="view-exam" class="view cbt-shell">
+    <!-- Top Exam Header -->
+    <header class="cbt-header">
+      <div class="cbt-header-left">
+        <div class="brand-badge sm">CBT</div>
+        <div>
+          <div class="cbt-exam-name" id="exam-header-title">TET मॉक टेस्ट</div>
+          <div class="cbt-exam-sub" id="exam-header-sub">Paper I — Primary Level</div>
+        </div>
+      </div>
+
+      <div class="cbt-header-right">
+        <div class="timer-box" id="timer-box">
+          <span class="timer-label">शेष समय (Time Left)</span>
+          <span class="timer-value" id="timer-display">30:00</span>
+        </div>
+        <button type="button" class="btn btn-logout sm logout-trigger" title="लॉग आउट">
+          ⎋ लॉग आउट
+        </button>
+        <button type="button" id="mobile-palette-toggle" class="btn-palette-toggle" aria-label="Toggle Question Palette">
+          पैलेट ☰
+        </button>
+      </div>
+    </header>
+
+    <!-- Section Tabs Bar -->
+    <div class="cbt-subbar">
+      <div class="section-tabs" id="section-tabs"></div>
+      <div class="cbt-lang-bar">
+        <label for="exam-lang-select">भाषा:</label>
+        <select id="exam-lang-select">
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Main CBT Body -->
+    <div class="cbt-body">
+      <!-- Left: Question Panel -->
+      <main class="cbt-question-area">
+        <div class="q-meta-bar">
+          <div class="q-num-title">
+            प्रश्न संख्या <span id="q-current-num">1</span> / <span id="q-total-num">50</span>
+          </div>
+          <div class="q-marks-info">
+            <span class="mark-pos">+1 सही</span>
+            <span class="mark-zero">0 गलत</span>
+            <span class="q-type-tag">MCQ</span>
+          </div>
+        </div>
+
+        <div class="q-content-scroll">
+          <div class="q-text" id="question-text">प्रश्न लोड हो रहा है...</div>
+          <div class="options-list" id="options-list"></div>
+        </div>
+
+        <!-- Bottom Action Bar (Exact CBT style) -->
+        <footer class="cbt-footer-actions">
+          <div class="action-left">
+            <button type="button" id="btn-mark-review" class="btn btn-purple">
+              समीक्षा हेतु चिह्नित करें व अगला
+            </button>
+            <button type="button" id="btn-clear-response" class="btn btn-secondary">
+              उत्तर हटाएँ (Clear)
+            </button>
+          </div>
+          <div class="action-right">
+            <button type="button" id="btn-prev" class="btn btn-outline">
+              ← पिछला
+            </button>
+            <button type="button" id="btn-save-next" class="btn btn-success">
+              सहेजें और अगला (Save &amp; Next) →
+            </button>
+          </div>
+        </footer>
+      </main>
+
+      <!-- Right: Candidate + Palette Sidebar -->
+      <aside class="cbt-sidebar" id="cbt-sidebar">
+        <div class="sidebar-mobile-close">
+          <span>प्रश्न पैलेट (Question Palette)</span>
+          <button type="button" id="close-palette-btn">✕</button>
+        </div>
+
+        <div class="mini-candidate-card">
+          <div class="mini-avatar" id="exam-avatar">C</div>
+          <div>
+            <div class="mini-name" id="exam-candidate-name">परीक्षार्थी</div>
+            <div class="mini-roll" id="exam-candidate-roll">TET202601</div>
+          </div>
+        </div>
+
+        <div class="palette-legend">
+          <div class="leg-item"><span class="pal-badge xs st-answered" id="cnt-answered">0</span> उत्तर दिया</div>
+          <div class="leg-item"><span class="pal-badge xs st-not-answered" id="cnt-not-answered">0</span> उत्तर नहीं</div>
+          <div class="leg-item"><span class="pal-badge xs st-not-visited" id="cnt-not-visited">0</span> देखा नहीं</div>
+          <div class="leg-item"><span class="pal-badge xs st-marked" id="cnt-marked">0</span> समीक्षा हेतु</div>
+          <div class="leg-item full-span"><span class="pal-badge xs st-answered-marked" id="cnt-answered-marked">0</span> उत्तर दिया एवं समीक्षा हेतु</div>
+        </div>
+
+        <div class="palette-section-heading" id="palette-section-name">सभी प्रश्न</div>
+        <div class="palette-grid" id="palette-grid"></div>
+
+        <div class="sidebar-submit-wrap">
+          <button type="button" id="btn-open-submit" class="btn btn-primary btn-block">
+            परीक्षा जमा करें (Submit Test)
+          </button>
+        </div>
+      </aside>
+    </div>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  </div>
+
+  <!-- ==================== VIEW 4: RESULT & ANALYSIS ==================== -->
+  <div id="view-result" class="view">
+    <header class="portal-topbar">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <div class="brand-badge">CBT</div>
+          <div>
+            <h1 class="brand-title">परीक्षा परिणाम एवं विश्लेषण (Result Report)</h1>
+            <p class="brand-subtitle" id="res-paper-title">TET Mock Test</p>
+          </div>
+        </div>
+        <div class="result-top-actions no-print">
+          <button type="button" id="btn-print-result" class="btn btn-outline-light">🖨 प्रिंट / PDF</button>
+          <button type="button" id="btn-result-home" class="btn btn-secondary">मुख्य पृष्ठ</button>
+          <button type="button" class="btn btn-logout logout-trigger">⎋ लॉग आउट</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="result-container">
+      <!-- Score Hero Card -->
+      <section class="result-hero">
+        <div class="result-score-ring">
+          <div class="ring-value" id="res-score-text">0/50</div>
+          <div class="ring-pct" id="res-pct-text">0%</div>
+        </div>
+        <div class="result-summary-info">
+          <div class="status-pill" id="res-status-pill">प्रतीक्षा</div>
+          <h2 id="res-candidate-name">परीक्षार्थी</h2>
+          <p class="res-meta" id="res-meta-line">रोल नं.: — | लिया गया समय: —</p>
+          <div class="kpi-strip">
+            <div class="kpi-box correct">
+              <strong id="kpi-correct">0</strong>
+              <span>सही उत्तर</span>
+            </div>
+            <div class="kpi-box wrong">
+              <strong id="kpi-wrong">0</strong>
+              <span>गलत उत्तर</span>
+            </div>
+            <div class="kpi-box skipped">
+              <strong id="kpi-skipped">0</strong>
+              <span>छोड़े गए</span>
+            </div>
+            <div class="kpi-box accuracy">
+              <strong id="kpi-accuracy">0%</strong>
+              <span>सटीकता (Accuracy)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section-wise Breakdown -->
+      <section class="result-card">
+        <h3>📊 विषयवार प्रदर्शन (Section-wise Performance)</h3>
+        <div class="table-wrap">
+          <table class="analysis-table">
+            <thead>
+              <tr>
+                <th>विषय (Section)</th>
+                <th>कुल प्रश्न</th>
+                <th>सही</th>
+                <th>गलत</th>
+                <th>छोड़े</th>
+                <th>अंक</th>
+                <th>सटीकता</th>
+              </tr>
+            </thead>
+            <tbody id="res-section-tbody"></tbody>
+          </table>
+        </div>
+        <div class="result-cta-row no-print">
+          <button type="button" id="btn-retake-same" class="btn btn-primary">इसी पेपर को पुनः दें</button>
+          <button type="button" id="btn-try-other" class="btn btn-teal">दूसरा पेपर आज़माएँ</button>
+        </div>
+      </section>
+
+      <!-- Detailed Answer Review -->
+      <section class="result-card">
+        <div class="review-header">
+          <h3>📝 विस्तृत उत्तर कुंजी एवं व्याख्या (Answer Key &amp; Review)</h3>
+          <div class="filter-tabs no-print">
+            <button type="button" class="filter-btn active" data-filter="all">सभी</button>
+            <button type="button" class="filter-btn" data-filter="correct">सही</button>
+            <button type="button" class="filter-btn" data-filter="wrong">गलत</button>
+            <button type="button" class="filter-btn" data-filter="skipped">छोड़े गए</button>
+          </div>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== SUBMIT CONFIRMATION MODAL ==================== -->
+  <div id="submit-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>परीक्षा जमा करने की पुष्टि करें (Submit Confirmation)</h3>
+        <button type="button" id="modal-close-btn" class="modal-x">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-warn">क्या आप निश्चित रूप से परीक्षा समाप्त कर जमा करना चाहते हैं? इसके बाद आप उत्तर बदल नहीं सकेंगे।</p>
+        <div class="table-wrap">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>विषय</th>
+                <th>कुल</th>
+                <th>उत्तर दिया</th>
+                <th>उत्तर नहीं</th>
+                <th>समीक्षा हेतु</th>
+                <th>देखा नहीं</th>
+              </tr>
+            </thead>
+            <tbody id="submit-summary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="modal-cancel-btn" class="btn btn-secondary">नहीं, वापस जाएँ</button>
+        <button type="button" id="modal-confirm-btn" class="btn btn-success">हाँ, परीक्षा जमा करें</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/primary.js"></script>
+  <script src="data/primary_extra.js"></script>
+  <script src="data/middle.js"></script>
+  <script src="data/middle_extra.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
