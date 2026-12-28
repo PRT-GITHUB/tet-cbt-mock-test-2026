@@ -2,7 +2,24 @@
 (function () {
   "use strict";
 
+  // ★ Admin Google Sheet Web App URL (google-apps-script.gs से प्राप्त लिंक)
+  const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby6cjEA8VlBC3Itp64fN3Px1a6_zZlYvcmJAjT9HkDpWgyHhtG8UL7anPFY10udDrmCug/exec";
+
   const HISTORY_KEY = "tet_cbt_history_v1";
+
+  function sendToAdminSheet(payload) {
+    if (!SHEET_WEBAPP_URL || !SHEET_WEBAPP_URL.startsWith("https://")) return;
+    try {
+      fetch(SHEET_WEBAPP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    } catch {
+      // keep exam experience smooth even if offline
+    }
+  }
 
   const state = {
     lang: "hi",
@@ -97,6 +114,15 @@
     state.candidateRoll = $("candidate-roll").value.trim() || generateRoll();
     state.isLoggedIn = true;
     updateAuthUI();
+
+    // Save login securely to Admin Google Sheet (student cannot delete it)
+    sendToAdminSheet({
+      action: "login",
+      name: state.candidateName,
+      roll: state.candidateRoll,
+      lang: state.lang,
+      userAgent: (navigator.userAgent || "").slice(0, 120)
+    });
   }
 
   function logoutSession() {
@@ -598,17 +624,35 @@
       sectionStats
     };
 
-    // Save history
+    // Save history locally
     const now = new Date();
+    const paperLabel = state.paperId === "middle" ? "Paper-II (मिडिल)" : "Paper-I (प्राथमिक)";
+    const shortStatus = pct >= 60 ? "उत्तीर्ण" : pct >= 55 ? "सीमावर्ती" : "असफल";
     saveHistoryItem({
       date: now.toLocaleString("hi-IN", { dateStyle: "short", timeStyle: "short" }),
       name: state.candidateName,
-      paperLabel: state.paperId === "middle" ? "Paper-II (मिडिल)" : "Paper-I (प्राथमिक)",
+      paperLabel,
       score: correct,
       total,
       pct,
       accuracy,
-      statusText: pct >= 60 ? "उत्तीर्ण" : pct >= 55 ? "सीमावर्ती" : "असफल"
+      statusText: shortStatus
+    });
+
+    // Save result permanently to Admin Google Sheet (student cannot delete it)
+    sendToAdminSheet({
+      action: "result",
+      name: state.candidateName,
+      roll: state.candidateRoll,
+      paper: paperLabel,
+      total,
+      correct,
+      wrong,
+      skipped,
+      pct,
+      accuracy,
+      timeTaken: formatTime(timeTakenSec),
+      status: shortStatus
     });
 
     renderResultView();
@@ -720,6 +764,10 @@
     });
 
     $("clear-history-btn").addEventListener("click", () => {
+      const ok = window.confirm(
+        "यह केवल आपके इस डिवाइस से इतिहास हटाएगा। मुख्य Admin रिकॉर्ड सुरक्षित रहेगा और उसे केवल Admin ही मिटा सकता है। जारी रखें?"
+      );
+      if (!ok) return;
       localStorage.removeItem(HISTORY_KEY);
       renderHistory();
     });
