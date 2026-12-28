@@ -639,7 +639,34 @@
       statusText: shortStatus
     });
 
-    // Save result permanently to Admin Google Sheet (student cannot delete it)
+    // Build question-by-question answer log for Admin "Answers" tab
+    const letters = ["A", "B", "C", "D"];
+    const answersLog = state.questions.map((q, idx) => {
+      const resp = state.responses[idx];
+      const secObj = state.paper.sections.find((s) => s.id === q.section);
+      const secName = secObj ? secObj.name_hi : q.section;
+      const givenText =
+        resp === null || resp === undefined
+          ? "छोड़ा गया"
+          : `${letters[resp]}. ${q.options_hi[resp]}`;
+      const correctText = `${letters[q.answer]}. ${q.options_hi[q.answer]}`;
+      const statusLabel =
+        resp === null || resp === undefined
+          ? "छोड़ा गया"
+          : resp === q.answer
+          ? "सही"
+          : "गलत";
+      return {
+        qNum: idx + 1,
+        section: secName,
+        question: q.q_hi,
+        given: givenText,
+        correct: correctText,
+        status: statusLabel
+      };
+    });
+
+    // Save result + every answer permanently to Admin Google Sheet (student cannot delete it)
     sendToAdminSheet({
       action: "result",
       name: state.candidateName,
@@ -652,7 +679,8 @@
       pct,
       accuracy,
       timeTaken: formatTime(timeTakenSec),
-      status: shortStatus
+      status: shortStatus,
+      answers: answersLog
     });
 
     renderResultView();
